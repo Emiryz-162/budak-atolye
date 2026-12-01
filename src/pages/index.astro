@@ -1,0 +1,513 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import heroPhoto from '../../assets/plates/hero-photo.png';
+import cevizMasa from '../../assets/photos/ceviz-masa.png';
+import meseGardirop from '../../assets/photos/mese-gardirop.png';
+import disbudakKitaplik from '../../assets/photos/disbudak-kitaplik.png';
+import cevizSehpa from '../../assets/photos/ceviz-sehpa.png';
+import atolye from '../../assets/photos/atolye.png';
+import kirlangic from '../../assets/photos/kirlangic.png';
+
+const nav = [
+  { href: '#surec', label: 'Süreç' },
+  { href: '#isler', label: 'İşler' },
+  { href: '#atolye', label: 'Atölye' },
+  { href: '#iletisim', label: 'İletişim' },
+];
+
+const steps = [
+  { no: '01', title: 'Ölçü', text: 'Evinizi, kullanımınızı ve ihtiyacınızı konuşur, ölçüleri birlikte netleştiririz.' },
+  { no: '02', title: 'Çizim', text: 'Fikrinizi, mekânınıza ve ölçülerinize uygun detaylı bir tasarıma dönüştürür, sizinle birlikte son halini veririz.' },
+  { no: '03', title: 'Yapım', text: 'Onaylanan tasarımı, seçtiğiniz masif ahşapla atölyemizde, el işçiliğiyle üretiriz.' },
+  { no: '04', title: 'Teslim', text: 'Tamamlanan parçayı özenle paketleyip evinize teslim eder, kurulumunu gerçekleştiririz.' },
+];
+
+const works = [
+  { img: cevizMasa, name: 'Yemek masası', wood: 'Ceviz', size: '220 × 95 × 75 cm', alt: 'Uzun ceviz yemek masası, arkasında hasır oturaklı ceviz sandalyeler', shape: 'wide' },
+  { img: meseGardirop, name: 'Gardırop', wood: 'Meşe', size: '180 × 60 × 240 cm', alt: 'Dört kapaklı, gömme tutamaklı masif meşe gardırop', shape: 'tall' },
+  { img: disbudakKitaplik, name: 'Kitaplık', wood: 'Dişbudak', size: '160 × 35 × 210 cm', alt: 'Parke zeminli bir salonda, açık rafları ve alt dolabı olan dişbudak kitaplık', shape: 'tall' },
+  { img: cevizSehpa, name: 'Sehpa', wood: 'Ceviz', size: '90 × 50 cm', alt: 'Atölye zemininde teslimata hazır, oval tablalı ve iki yuvarlak ayaklı ceviz orta sehpa', shape: 'wide' },
+];
+
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<Base title="Budak Atölye — Ölçüye göre masif ahşap mobilya" description="Her parçayı sizinle birlikte çizer, atölyemizde masif ahşaptan yaparız.">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Budak Atölye, ana sayfa">Budak Atölye</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn site-header__cta" href="#iletisim">Proje talebi</a>
+  </header>
+
+  <main id="icerik">
+    <section class="hero" aria-labelledby="hero-title">
+      <figure class="hero__figure">
+        <Image class="hero__photo" src={heroPhoto} alt="Aydınlık bir odada, duvar önünde duran üç kapaklı masif meşe konsol" widths={[768, 1280, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+        <figcaption class="hero__caption">Meşe konsol — 180 × 45 × 78 cm</figcaption>
+      </figure>
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">Ölçüsü sizin evinizden alınır.</h1>
+        <p class="hero__lead">Her parçayı sizinle birlikte çizer, atölyemizde masif ahşaptan yaparız.</p>
+        <a class="btn hero__cta" href="#iletisim">Proje talebi gönder</a>
+      </div>
+    </section>
+
+    <section class="steps" id="surec" aria-labelledby="steps-title">
+      <h2 id="steps-title" class="section-title">Nasıl çalışıyoruz</h2>
+      <ol class="steps__list">
+        {steps.map((s) => (
+          <li class="step">
+            <span class="step__no" aria-hidden="true">{s.no}</span>
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="works" id="isler" aria-labelledby="works-title">
+      <div class="works__head">
+        <h2 id="works-title" class="section-title">İşler</h2>
+        <div class="works__intro">
+          <p>Yapabileceğimiz parçalardan örnekler. Her işin ağacını, ölçüsünü ve detaylarını sahibiyle birlikte seçeriz.</p>
+          <p class="works__note">Fotoğraflar temsilidir; gerçek işlerimizin fotoğrafları yakında burada.</p>
+        </div>
+      </div>
+      <ul class="works__grid">
+        {works.map((w) => (
+          <li class={`work work--${w.shape}`}>
+            <figure>
+              <div class="work__frame">
+                <Image class="work__photo" src={w.img} alt={w.alt} widths={[480, 800, 1200]} sizes={w.shape === 'wide' ? '(min-width: 760px) 60vw, 100vw' : '(min-width: 760px) 32vw, 100vw'} />
+              </div>
+              <figcaption class="work__caption">
+                <span class="work__name">{w.name}</span>
+                <span class="work__meta">{w.wood} — {w.size}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="workshop" id="atolye" aria-labelledby="workshop-title">
+      <div class="workshop__main">
+        <Image class="workshop__photo" src={atolye} alt="Atölyede tezgâh, el rendeleri, keskiler ve duvara dayalı meşe ve ceviz kalaslar" widths={[800, 1200, 1600]} sizes="(min-width: 760px) 58vw, 100vw" />
+      </div>
+      <div class="workshop__copy">
+        <h2 id="workshop-title" class="section-title">Atölye</h2>
+        <p>Adımızı ahşabın budağından aldık: her ağacın kendine ait izinden. Yaptığımız her parça da bir evin, bir ölçünün ve bir ihtiyacın izini taşır.</p>
+        <p>Katalogdan satış yapmıyoruz. Her işi sahibiyle birlikte çizer, masif ahşaptan ve el işçiliğiyle atölyemizde yaparız.</p>
+        <figure class="workshop__detail">
+          <Image class="workshop__detail-photo" src={kirlangic} alt="Ceviz bir kırlangıç kuyruğu birleşimini kontrol eden eller" widths={[400, 700]} sizes="(min-width: 760px) 22vw, 60vw" />
+          <figcaption>Ceviz kırlangıç kuyruğu birleşimi</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="request" id="iletisim" aria-labelledby="request-title">
+      <div class="request__intro">
+        <h2 id="request-title" class="section-title">Projenizi anlatın</h2>
+        <p>Hayal ettiğiniz parçayı, kullanacağınız alanı ve ihtiyaçlarınızı kısaca yazın. Size dönüp ölçü için bir görüşme ayarlayalım.</p>
+      </div>
+      <form class="request__form" data-endpoint={formEndpoint} novalidate>
+        <div class="field">
+          <label for="f-name">Ad Soyad <span aria-hidden="true">*</span></label>
+          <input id="f-name" name="ad" type="text" autocomplete="name" required />
+          <p class="field__error" id="f-name-err" hidden>Adınızı ve soyadınızı yazın.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Telefon <span aria-hidden="true">*</span></label>
+          <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX" required pattern="[0-9 +()\-]{10,}" />
+          <p class="field__error" id="f-phone-err" hidden>Size ulaşabileceğimiz bir telefon numarası yazın.</p>
+        </div>
+        <div class="field">
+          <label for="f-piece">Parça</label>
+          <select id="f-piece" name="parca">
+            <option value="">Seçin</option>
+            <option>Masa</option>
+            <option>Dolap / gardırop</option>
+            <option>Kitaplık / raf</option>
+            <option>Sehpa</option>
+            <option>Konsol / TV ünitesi</option>
+            <option>Başka bir parça</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-size">Yaklaşık ölçüler</label>
+          <input id="f-size" name="olculer" type="text" placeholder="Örn. 220 × 95 cm" />
+        </div>
+        <div class="field field--wide">
+          <label for="f-msg">Kısaca anlatın</label>
+          <textarea id="f-msg" name="mesaj" rows="4" placeholder="Parça nerede duracak, nasıl kullanılacak, aklınızda bir ağaç var mı?"></textarea>
+        </div>
+        <div class="request__actions">
+          <button class="btn request__submit" type="submit">Proje talebi gönder</button>
+          <p class="request__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark wordmark--footer" href="/">Budak Atölye</a>
+    <nav aria-label="Alt menü">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="site-footer__note">Sitedeki fotoğraflar temsilidir. © 2026 Budak Atölye</p>
+  </footer>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.request__form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.request__status')!;
+    const submit = form.querySelector<HTMLButtonElement>('.request__submit')!;
+    const required = Array.from(form.querySelectorAll<HTMLInputElement>('input[required]'));
+
+    const check = (input: HTMLInputElement) => {
+      const err = document.getElementById(`${input.id}-err`);
+      const ok = input.checkValidity() && input.value.trim() !== '';
+      input.setAttribute('aria-invalid', String(!ok));
+      if (err) {
+        err.hidden = ok;
+        if (!ok) input.setAttribute('aria-describedby', err.id);
+        else input.removeAttribute('aria-describedby');
+      }
+      return ok;
+    };
+    required.forEach((input) => input.addEventListener('blur', () => { if (input.value) check(input); }));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const invalid = required.filter((input) => !check(input));
+      if (invalid.length) {
+        invalid[0].focus();
+        status.dataset.state = 'error';
+        status.textContent = 'Lütfen işaretli alanları doldurun.';
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        status.dataset.state = 'error';
+        status.textContent = 'Çevrim içi talep formu henüz devrede değil; talebiniz gönderilmedi.';
+        console.warn('PUBLIC_FORM_ENDPOINT tanımlı değil: form bir gönderim adresine bağlanmadı.');
+        return;
+      }
+      submit.disabled = true;
+      status.dataset.state = 'loading';
+      status.textContent = 'Gönderiliyor…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.dataset.state = 'done';
+        status.textContent = 'Talebiniz bize ulaştı. Ölçü görüşmesi için sizi arayacağız.';
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = 'Talep gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  /* ── Header: set over the photograph, measured from the comp ── */
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: clamp(4rem, 4.1vw, 5.5rem);
+    padding: 0 5.8vw 0 13.54vw;
+  }
+  .wordmark {
+    font-family: var(--text);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 2.3vw, 2.6rem);
+    letter-spacing: -0.015em;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-nav { margin-left: auto; }
+  .site-nav ul { display: flex; gap: 2.75vw; margin: 0; padding: 0; list-style: none; }
+  .site-nav a {
+    letter-spacing: -0.01em;
+    font-size: clamp(0.95rem, 1.5vw, 1.35rem);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-nav a:hover { text-decoration: underline; }
+  .site-header__cta {
+    margin-left: 3vw;
+    width: clamp(9rem, 10.22vw, 13rem);
+    height: clamp(2.75rem, 2.87vw, 3.4rem);
+    font-weight: 450;
+    font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  }
+
+  /* ── Hero ── */
+  .hero { position: relative; height: 49.35vw; overflow: hidden; }
+  .hero__figure { position: absolute; inset: 0; margin: 0; }
+  /* Brings the lower-left corner back to the comp's exposure so the caption reads */
+  .hero__figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(30% 16% at 12% 94%, rgb(48 34 24 / 0.62), transparent 75%);
+    pointer-events: none;
+  }
+  .hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: settle 1800ms var(--ease-out) both;
+  }
+  @keyframes settle { from { transform: scale(1.035); } to { transform: scale(1); } }
+  .hero__caption {
+    position: absolute;
+    left: 2.85vw;
+    top: 45.4vw;
+    font-size: clamp(0.875rem, 1.3vw, 1.15rem);
+    z-index: 1;
+    color: #fbf8f4;
+    text-shadow: 0 1px 2px rgb(30 20 14 / 0.45), 0 0 14px rgb(30 20 14 / 0.55);
+  }
+  .hero__copy { position: absolute; left: 13.54vw; top: 7.25vw; }
+  .hero__title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 4.03vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero__lead {
+    margin-top: 0.45vw;
+    font-size: clamp(1.05rem, 1.73vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .hero__cta {
+    margin-top: 1.5vw;
+    width: clamp(14rem, 17.71vw, 22rem);
+    height: clamp(3rem, 3.65vw, 4.2rem);
+    font-size: clamp(1rem, 1.45vw, 1.35rem);
+  }
+
+  /* ── Shared section title ── */
+  .section-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 3.26vw, 3.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Steps ── */
+  .steps { padding: 1.6vw var(--gutter) 0 5.3vw; }
+  .steps__list {
+    display: grid;
+    grid-template-columns: 21.4vw 24.4vw 23.9vw 1fr;
+    margin: 1.4vw 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step { padding-right: 2vw; }
+  .step + .step { border-left: 1px solid var(--line); padding-left: 2.8vw; }
+  .step__no { display: block; font-size: clamp(0.9rem, 1.3vw, 1.15rem); line-height: 1; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+  .step__title { margin-top: 0.9vw; font-size: clamp(1.3rem, 1.85vw, 1.9rem); font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+  .step__text { margin-top: 1vw; font-size: clamp(1rem, 1.19vw, 1.15rem); font-weight: 500; line-height: 1.4; letter-spacing: -0.005em; color: var(--ink); }
+
+  /* ── Works ── */
+  .works { padding: clamp(5rem, 9vw, 9rem) var(--gutter) 0; }
+  .works__head {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 30rem);
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3.5rem);
+  }
+  .works__intro { color: var(--ink-soft); font-size: 1.125rem; }
+  .works__note { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--ink-mute); }
+  .works__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(2.5rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .work figure { margin: 0; }
+  .work--wide { grid-column: span 8; }
+  .work--tall { grid-column: span 4; }
+  .work:nth-child(3) { grid-row: 2; grid-column: 1 / span 4; }
+  .work:nth-child(4) { grid-row: 2; grid-column: 5 / span 8; }
+  .work__frame { overflow: hidden; background: var(--stone); }
+  .work--wide .work__frame { aspect-ratio: 3 / 2; }
+  .work--tall .work__frame { aspect-ratio: 29 / 40; }
+  .work__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-out);
+  }
+  .work:hover .work__photo { transform: scale(1.02); }
+  .work__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding-top: 0.9rem; }
+  .work__name { font-weight: 600; font-size: 1.2rem; }
+  .work__meta { color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+
+  /* ── Workshop ── */
+  .workshop {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    margin-top: clamp(6rem, 10vw, 10rem);
+    padding: clamp(4rem, 7vw, 7rem) var(--gutter);
+    background: var(--stone);
+  }
+  .workshop__photo { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
+  .workshop__copy { align-self: center; max-width: 34rem; }
+  .workshop__copy > p { margin-top: 1.25rem; font-size: 1.125rem; color: var(--ink-soft); }
+  .workshop__copy > .section-title + p { margin-top: 1.75rem; }
+  .workshop__detail { margin: 2.5rem 0 0; width: min(15rem, 60%); }
+  .workshop__detail-photo { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .workshop__detail figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--ink-soft); }
+
+  /* ── Request form ── */
+  .request {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    padding: clamp(5rem, 9vw, 9rem) var(--gutter);
+  }
+  .request__intro p { margin-top: 1.5rem; max-width: 28rem; color: var(--ink-soft); font-size: 1.125rem; }
+  .request__form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+    padding-left: clamp(0rem, 4vw, 4rem);
+    border-left: 1px solid var(--line);
+  }
+  .field { display: grid; gap: 0.45rem; align-content: start; }
+  .field--wide { grid-column: 1 / -1; }
+  .field label { font-weight: 600; font-size: 0.9375rem; }
+  .field label span { color: var(--walnut); }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--field-line);
+    border-radius: 6px;
+    background: var(--field);
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  .field textarea { resize: vertical; min-height: 7.5rem; }
+  .field select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("/icons/chevron.svg");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--placeholder); }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover { border-color: var(--field-line-hover); }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--walnut);
+    box-shadow: 0 0 0 3px rgb(118 63 28 / 0.18);
+  }
+  .field [aria-invalid='true'] { border-color: var(--error); }
+  .field__error { font-size: 0.875rem; color: var(--error); }
+  .request__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .request__submit { padding: 1rem 1.6rem; font-size: 1.0625rem; }
+  .request__status { font-size: 0.9375rem; color: var(--ink-soft); }
+  .request__status[data-state='error'] { color: var(--error); }
+  .request__status[data-state='done'] { color: var(--success); }
+
+  /* ── Footer ── */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem 3rem;
+    padding: 2.5rem var(--gutter) 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .wordmark--footer { font-size: 1.5rem; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+  .site-footer a { text-decoration: none; }
+  .site-footer nav a:hover { text-decoration: underline; }
+  .site-footer__note { margin-left: auto; font-size: 0.875rem; color: var(--ink-mute); }
+
+  /* ── Below laptop width: keep the type readable, let the grid relax ── */
+  @media (max-width: 1100px) {
+    .site-nav a { font-size: 0.95rem; }
+    .site-header__cta { width: auto; height: auto; padding: 0.75rem 1.1rem; font-size: 0.95rem; }
+    .wordmark { font-size: 1.5rem; }
+    .site-header { height: 4.5rem; padding-left: var(--gutter); padding-right: var(--gutter); }
+    .hero__copy { left: var(--gutter); top: 7rem; }
+    .hero__lead { font-size: 1.15rem; max-width: 30rem; }
+    .hero__cta { width: auto; height: auto; padding: 1rem 1.5rem; font-size: 1rem; }
+    .hero__caption { font-size: 0.9375rem; top: auto; bottom: 1.5rem; left: var(--gutter); }
+    .hero { height: max(49.35vw, 34rem); }
+    .steps { padding-left: var(--gutter); padding-top: 3.5rem; }
+    .steps__list { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 0; margin-top: 2rem; }
+    .step:nth-child(3) { border-left: 0; padding-left: 0; }
+    .step__no { font-size: 0.95rem; }
+    .step__title { font-size: 1.4rem; margin-top: 0.6rem; }
+    .step__text { font-size: 1rem; margin-top: 0.6rem; }
+  }
+
+  /* ── Phone: the header and copy leave the photograph and sit on paper ── */
+  @media (max-width: 759px) {
+    .site-header { position: static; flex-wrap: wrap; height: auto; padding-top: 1.1rem; padding-bottom: 0; }
+    .site-nav { order: 3; width: 100%; margin: 0.75rem 0 0; border-top: 1px solid var(--line); }
+    .site-nav ul { gap: 1.25rem; }
+    .site-nav a { display: inline-block; padding: 0.7rem 0; font-size: 0.95rem; }
+    .site-header__cta { display: none; }
+    .wordmark { font-size: 1.35rem; }
+    .hero { display: flex; flex-direction: column-reverse; height: auto; }
+    .hero__copy { position: static; padding: 1.25rem var(--gutter) 2rem; }
+    .hero__title { font-size: clamp(2.6rem, 12vw, 3.4rem); line-height: 0.95; }
+    .hero__lead { margin-top: 1rem; font-size: 1.0625rem; }
+    .hero__cta { margin-top: 1.5rem; }
+    .hero__figure { position: relative; }
+    .hero__figure::after { display: none; }
+    .hero__photo { aspect-ratio: 16 / 10; height: auto; object-position: 55% 50%; }
+    .hero__caption { position: static; padding: 0.6rem var(--gutter) 0; color: var(--ink-mute); text-shadow: none; font-size: 0.875rem; }
+    .steps__list { grid-template-columns: 1fr; gap: 0; }
+    .step,
+    .step + .step { border-left: 0; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+    .works__head { grid-template-columns: 1fr; gap: 1rem; }
+    .works__grid { grid-template-columns: 1fr; }
+    .work--wide,
+    .work--tall,
+    .work:nth-child(3),
+    .work:nth-child(4) { grid-column: 1; grid-row: auto; }
+    .work--tall .work__frame { aspect-ratio: 4 / 5; height: auto; }
+    .workshop { grid-template-columns: 1fr; }
+    .request { grid-template-columns: 1fr; }
+    .request__form { grid-template-columns: 1fr; padding-left: 0; border-left: 0; }
+    .request__submit { width: 100%; }
+    .site-footer__note { margin-left: 0; }
+  }
+</style>

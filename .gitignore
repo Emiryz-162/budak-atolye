@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.impeccable/config.local.json
+# Impeccable working material (comps pipeline, captures, caches)
+.impeccable/build/
+.impeccable/hook.cache.json
+.vercel
